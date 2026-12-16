@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
-import PoseArt from './PoseArt'
 import { LEVELS, formatMNT, formatTime } from '../lib/format'
-import { poseFor, typeTheme } from '../lib/theme'
+import { isLogo, logoBg, typeImage, typeTheme } from '../lib/theme'
 
 // Хуваарийн нэг мөр: цаг нь хамгийн том, дараа нь анги, дасгалжуулагч, суудал.
 export default function ClassRow({ cls }) {
@@ -22,10 +21,8 @@ export default function ClassRow({ cls }) {
         <p className="mt-1.5 text-xs text-ink-500">{cls.duration_min} мин</p>
       </div>
 
-      <div className="hidden h-14 w-14 items-center justify-center overflow-hidden rounded-2xl sm:flex" style={{ backgroundColor: theme.bg }}>
-        {type?.image_url
-          ? <img src={type.image_url} alt="" className="h-full w-full object-cover" loading="lazy" />
-          : <PoseArt pose={poseFor(type?.name)} color={theme.fg} className="h-full w-full p-1" />}
+      <div className="hidden h-14 w-14 items-center justify-center overflow-hidden rounded-2xl sm:flex" style={{ backgroundColor: isLogo(type) ? logoBg(type) : theme.bg }}>
+        <img src={typeImage(type, 240)} alt="" className={`h-full w-full ${isLogo(type) ? 'object-contain p-1' : 'object-cover'}`} loading="lazy" />
       </div>
 
       <div className="min-w-0">

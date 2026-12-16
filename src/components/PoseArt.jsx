@@ -37,6 +37,54 @@ export default function PoseArt({ pose = 'seated', color = '#0E1B33', className 
         <path d="M200 160 L240 238" />
       </>
     ),
+    barbell: (
+      <>
+        <circle cx="200" cy="112" r="22" fill={color} stroke="none" />
+        <path d="M70 52 L330 52" />
+        <path d="M92 22 L92 82" />
+        <path d="M120 32 L120 72" />
+        <path d="M308 22 L308 82" />
+        <path d="M280 32 L280 72" />
+        <path d="M200 144 L200 196" />
+        <path d="M200 150 L158 58" />
+        <path d="M200 150 L242 58" />
+        <path d="M200 196 L166 254" />
+        <path d="M200 196 L234 254" />
+      </>
+    ),
+    kettlebell: (
+      <>
+        <circle cx="200" cy="178" r="62" fill={color} stroke="none" />
+        <path d="M158 132 Q154 52 200 52 Q246 52 242 132" />
+        <path d="M176 180 Q200 160 224 180" stroke="#fff" strokeOpacity=".35" strokeWidth="10" />
+      </>
+    ),
+    rope: (
+      <>
+        <circle cx="200" cy="60" r="22" fill={color} stroke="none" />
+        <path d="M200 94 L200 164" />
+        <path d="M200 110 L150 152" />
+        <path d="M200 110 L250 152" />
+        <path d="M200 164 L178 232" />
+        <path d="M200 164 L222 232" />
+        <path d="M150 152 C40 130 50 290 200 272 C350 290 360 130 250 152" strokeWidth="6" />
+      </>
+    ),
+    glove: (
+      <>
+        <path d="M148 96 Q148 44 208 44 Q272 44 272 112 L272 168 Q272 206 238 212 L238 252 L160 252 L160 206 Q126 188 138 130 Z" fill={color} stroke="none" />
+        <path d="M160 226 L238 226" stroke="#fff" strokeOpacity=".5" strokeWidth="8" />
+        <path d="M196 70 Q236 70 236 108" stroke="#fff" strokeOpacity=".35" strokeWidth="8" />
+      </>
+    ),
+    bridge: (
+      <>
+        <circle cx="100" cy="206" r="20" fill={color} stroke="none" />
+        <path d="M124 212 Q210 70 296 212" />
+        <path d="M296 212 L296 254" />
+        <path d="M124 216 L124 254" />
+      </>
+    ),
     legraise: (
       <>
         <circle cx="94" cy="234" r="22" fill={color} stroke="none" />
