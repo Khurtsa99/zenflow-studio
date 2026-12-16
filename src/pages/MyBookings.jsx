@@ -4,6 +4,7 @@ import { QRCodeSVG } from 'qrcode.react'
 import toast from 'react-hot-toast'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
+import { downloadIcs } from '../lib/ics'
 import { BOOKING_STATUS, dayLabel, formatDateTime, formatTime } from '../lib/format'
 import Spinner from '../components/Spinner'
 import ErrorBox from '../components/ErrorBox'
@@ -70,7 +71,10 @@ export default function MyBookings() {
                     <Link to={`/classes/${b.class_id}`} className="mt-2 block font-bold text-ink-900 hover:underline">{b.classes.class_types?.name}</Link>
                     <p className="text-sm text-ink-500">{b.classes.trainers?.name}</p>
                     <p className="mt-2 break-all text-[11px] text-ink-400">{b.qr_code}</p>
-                    <button className="mt-3 text-sm font-semibold text-red-600 hover:underline" onClick={() => setTarget(b)}>Бүртгэл цуцлах</button>
+                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                      <button className="text-sm font-semibold text-tenger-700 hover:underline" onClick={() => downloadIcs({ id: b.class_id, title: `${b.classes.class_types?.name} · ZenFlow`, startsAt: b.classes.starts_at, durationMin: b.classes.duration_min, description: `Дасгалжуулагч: ${b.classes.trainers?.name || ''}` })}>Календарьт нэмэх</button>
+                      <button className="text-sm font-semibold text-red-600 hover:underline" onClick={() => setTarget(b)}>Бүртгэл цуцлах</button>
+                    </div>
                   </div>
                 </article>
               ))}

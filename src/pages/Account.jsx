@@ -17,6 +17,9 @@ export default function Account() {
   const [payments, setPayments] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [req, setReq] = useState(undefined)
+  const [tf, setTf] = useState({ specialty: '', experience_years: '', phone: '', bio: '' })
+  const [applying, setApplying] = useState(false)
 
   useEffect(() => {
     if (profile) setForm({ full_name: profile.full_name || '', phone: profile.phone || '' })
@@ -35,6 +38,19 @@ export default function Account() {
   }
 
   useEffect(() => { load() }, [])
+  useEffect(() => {
+    supabase.from('trainer_requests').select('*').eq('user_id', user.id).maybeSingle().then(({ data }) => setReq(data || null))
+  }, [user.id])
+
+  async function applyTrainer(e) {
+    e.preventDefault()
+    if (tf.specialty.trim().length < 2) return toast.error('Мэргэжлийн чиглэлээ бичнэ үү')
+    setApplying(true)
+    const { data, error: err } = await supabase.from('trainer_requests').insert({ user_id: user.id, specialty: tf.specialty.trim(), experience_years: +tf.experience_years || 0, phone: tf.phone.trim() || null, bio: tf.bio.trim() || null }).select().single()
+    setApplying(false)
+    if (err) return toast.error(err.message)
+    setReq(data); toast.success('Хүсэлт илгээгдлээ')
+  }
 
   async function saveProfile(e) {
     e.preventDefault()
@@ -58,6 +74,23 @@ export default function Account() {
   return (
     <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
       <h1 className="font-display text-3xl font-semibold">Миний данс</h1>
+      {profile?.role === 'member' && req !== undefined && (
+        <section className="card p-6">
+          <h2 className="font-display text-xl font-semibold text-ink-900">Дасгалжуулагч болох</h2>
+          {req?.status === 'pending' && <p className="mt-2 text-sm text-ink-600">Таны хүсэлт админд илгээгдсэн, хянагдаж байна.</p>}
+          {req?.status === 'rejected' && <p className="mt-2 text-sm text-red-600">Таны хүсэлтийг татгалзсан байна.</p>}
+          {!req && (
+            <form onSubmit={applyTrainer} className="mt-3 grid gap-3 sm:grid-cols-2">
+              <input className="input py-3 sm:col-span-2" placeholder="Мэргэжлийн чиглэл (Йога, CrossFit...)" value={tf.specialty} onChange={(e) => setTf({ ...tf, specialty: e.target.value })} />
+              <input className="input py-3" type="number" min="0" placeholder="Туршлага (жил)" value={tf.experience_years} onChange={(e) => setTf({ ...tf, experience_years: e.target.value })} />
+              <input className="input py-3" placeholder="Утас" value={tf.phone} onChange={(e) => setTf({ ...tf, phone: e.target.value })} />
+              <textarea className="input py-3 sm:col-span-2" rows={3} placeholder="Өөрийн тухай" value={tf.bio} onChange={(e) => setTf({ ...tf, bio: e.target.value })} />
+              <button className="btn-teal px-6 py-2.5 sm:col-span-2 sm:justify-self-start" disabled={applying}>{applying ? '...' : 'Хүсэлт илгээх'}</button>
+            </form>
+          )}
+        </section>
+      )}
+
 
       <form onSubmit={saveProfile} className="card space-y-4 p-6" noValidate>
         <h2 className="text-lg font-semibold">Хувийн мэдээлэл</h2>

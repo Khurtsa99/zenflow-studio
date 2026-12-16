@@ -4,8 +4,7 @@ import toast from 'react-hot-toast'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { LEVELS, dayLabel, formatMNT, formatTime } from '../lib/format'
-import PoseArt from '../components/PoseArt'
-import { poseFor, typeTheme } from '../lib/theme'
+import { typeImage, typeTheme } from '../lib/theme'
 import Icon from '../components/Icon'
 import Spinner from '../components/Spinner'
 import ErrorBox from '../components/ErrorBox'
@@ -81,9 +80,7 @@ export default function ClassDetail() {
       <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_380px]">
         <div>
           <div className="relative h-56 overflow-hidden rounded-4xl sm:h-72" style={{ backgroundColor: typeTheme(cls.class_types?.name).bg }}>
-            {cls.class_types?.image_url
-              ? <img src={cls.class_types.image_url} alt={cls.class_types.name} className="h-full w-full object-cover" />
-              : <PoseArt pose={poseFor(cls.class_types?.name)} color={typeTheme(cls.class_types?.name).fg} className="absolute inset-0 h-full w-full p-6" />}
+            <img src={typeImage(cls.class_types, 1400)} alt={cls.class_types?.name} className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-ink-900/10 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-6">
               <span className="badge bg-white/90 text-ink-800">{LEVELS[cls.class_types?.level]}</span>

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { useAuth } from '../context/AuthContext'
 import Spinner from '../components/Spinner'
+import PasswordInput from '../components/PasswordInput'
 
 // Имэйлээс ирсэн холбоосоор орж ирэхэд Supabase түр session үүсгэнэ
 export default function ResetPassword() {
@@ -46,11 +47,11 @@ export default function ResetPassword() {
         <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
           <div>
             <label className="label" htmlFor="p1">Шинэ нууц үг</label>
-            <input id="p1" type="password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <PasswordInput id="p1" autoComplete="new-password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
           <div>
             <label className="label" htmlFor="p2">Давтах</label>
-            <input id="p2" type="password" className="input" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
+            <PasswordInput id="p2" autoComplete="new-password" className="input" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
           </div>
           {error && <p className="text-xs text-red-600">{error}</p>}
           <button className="btn-primary w-full" disabled={busy}>{busy ? 'Хадгалж байна...' : 'Нууц үг солих'}</button>
