@@ -4,22 +4,23 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Manrope', 'system-ui', 'sans-serif'],
-        display: ['Unbounded', 'Manrope', 'system-ui', 'sans-serif'],
+        sans: ['"Golos Text"', 'system-ui', 'sans-serif'],
+        display: ['Lora', 'Georgia', 'serif'],
       },
       colors: {
-        mist: '#EDF1F7',
+        mist: '#FAFBFC',
         ink: {
-          50: '#F3F6FB', 100: '#E7ECF4', 200: '#D2DAE7', 300: '#B0BBCD', 400: '#8693AA',
-          500: '#5F6E89', 600: '#46546E', 700: '#2E3C57', 800: '#1B2944', 900: '#0E1B33',
+          50: '#F5F7FA', 100: '#E9EDF2', 200: '#D9DFE7', 300: '#B7C0CC', 400: '#8A95A5',
+          500: '#667285', 600: '#4A5568', 700: '#364152', 800: '#232D3B', 900: '#131A24',
         },
         tenger: {
-          50: '#EEF4FF', 100: '#DDE9FF', 200: '#BBD2FF', 300: '#8CB2FA', 400: '#5C90F3',
-          500: '#3A74E8', 600: '#1D5BD8', 700: '#1749B0', 800: '#123A8F', 900: '#0E2C6E',
+          50: '#F1F5F9', 100: '#E4EBF3', 200: '#CCD8E6', 300: '#9FB3CB', 400: '#6F8AAA',
+          500: '#4A6685', 600: '#2B3F5C', 700: '#1F3049', 800: '#16233A', 900: '#0E182A',
         },
-        saffron: { DEFAULT: '#F4B63F', soft: '#FDF0D2', deep: '#7A4F00' },
+        saffron: { DEFAULT: '#E09F3E', soft: '#FBEFD9', deep: '#7A4F00' },
       },
-      borderRadius: { '4xl': '2rem' },
+      borderRadius: { '4xl': '1.5rem' },
+      boxShadow: { soft: '0 1px 2px rgba(40,34,20,.04), 0 8px 24px rgba(40,34,20,.06)', lift: '0 24px 60px rgba(40,34,20,.13)' },
     },
   },
   plugins: [],
