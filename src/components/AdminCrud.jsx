@@ -10,6 +10,7 @@ import EmptyState from './EmptyState'
 import ErrorBox from './ErrorBox'
 import ImageUpload from './ImageUpload'
 
+const isNum = (f) => f.type === 'number' || (f.type === 'relation' && !f.relation.uuid)
 const pad = (n) => String(n).padStart(2, '0')
 const toLocalInput = (iso) => {
   if (!iso) return ''
@@ -96,7 +97,7 @@ export default function AdminCrud({ table, title, singular, columns, fields, sel
         if (f.required) errs[f.name] = 'Заавал бөглөнө үү'
         continue
       }
-      if (f.type === 'number' || f.type === 'relation') {
+      if (isNum(f)) {
         const n = Number(v)
         if (Number.isNaN(n)) errs[f.name] = 'Тоо оруулна уу'
         else if (f.min !== undefined && n < f.min) errs[f.name] = `Хамгийн багадаа ${f.min} байх ёстой`
@@ -124,7 +125,7 @@ export default function AdminCrud({ table, title, singular, columns, fields, sel
           payload[f.name] = v || null
           continue
         }
-        if (f.type === 'number' || f.type === 'relation') v = v === '' ? null : Number(v)
+        if (isNum(f)) v = v === '' ? null : Number(v)
         else if (f.type === 'datetime') v = v ? new Date(v).toISOString() : null
         else if (f.type === 'checkbox') v = !!v
         else v = typeof v === 'string' ? (v.trim() === '' ? null : v.trim()) : v
@@ -166,6 +167,8 @@ export default function AdminCrud({ table, title, singular, columns, fields, sel
         return <textarea {...common} rows={3} value={val} onChange={(e) => set(e.target.value)} />
       case 'number':
         return <input {...common} type="number" min={f.min} max={f.max} step={f.step || 1} value={val} onChange={(e) => set(e.target.value)} />
+      case 'date':
+        return <input {...common} type="date" value={val} onChange={(e) => set(e.target.value)} />
       case 'datetime':
         return <input {...common} type="datetime-local" value={val} onChange={(e) => set(e.target.value)} />
       case 'select':
