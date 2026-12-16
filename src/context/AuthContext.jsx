@@ -6,8 +6,8 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [authLoading, setAuthLoading] = useState(true)
-  // undefined = ачаалж байна, null = profile олдсонгүй
-  const [profile, setProfile] = useState(undefined)
+  // profile нь аль хэрэглэгчийнх болохыг хамт хадгална (session ирэхээс өмнө null гэж андуурахгүй)
+  const [profileState, setProfileState] = useState({ uid: null, data: null })
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -19,20 +19,17 @@ export function AuthProvider({ children }) {
   }, [])
 
   const uid = session?.user?.id
+  // undefined = ачаалж байна, null = profile олдсонгүй
+  const profile = !uid ? null : profileState.uid === uid ? profileState.data : undefined
 
   const fetchProfile = useCallback(async () => {
     if (!uid) return
     const { data } = await supabase.from('profiles').select('*').eq('id', uid).maybeSingle()
-    setProfile(data ?? null)
+    setProfileState({ uid, data: data ?? null })
   }, [uid])
 
   useEffect(() => {
-    if (!uid) {
-      setProfile(null)
-      return
-    }
-    setProfile(undefined)
-    fetchProfile()
+    if (uid) fetchProfile()
   }, [uid, fetchProfile])
 
   const value = useMemo(
@@ -41,10 +38,11 @@ export function AuthProvider({ children }) {
       user: session?.user ?? null,
       profile: profile ?? null,
       isAdmin: profile?.role === 'admin',
+      isTrainer: profile?.role === 'trainer',
       loading: authLoading || (!!uid && profile === undefined),
       refreshProfile: fetchProfile,
-      signUp: (email, password, fullName) =>
-        supabase.auth.signUp({ email, password, options: { data: { full_name: fullName } } }),
+      signUp: (email, password, fullName, extra = {}) =>
+        supabase.auth.signUp({ email, password, options: { data: { full_name: fullName, ...extra } } }),
       signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
       signOut: () => supabase.auth.signOut(),
       sendResetEmail: (email) =>
