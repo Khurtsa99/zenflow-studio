@@ -137,6 +137,7 @@ export default function AdminUsers() {
                       onChange={(e) => setPending({ id: u.id, name: u.full_name || u.email, role: e.target.value })}
                     >
                       <option value="member">Гишүүн</option>
+                      <option value="trainer">Дасгалжуулагч</option>
                       <option value="admin">Админ</option>
                     </select>
                   </td>
@@ -154,7 +155,7 @@ export default function AdminUsers() {
       <ConfirmDialog
         open={!!pending}
         title="Эрх өөрчлөх"
-        message={pending && `${pending.name}-ийн эрхийг "${pending.role === 'admin' ? 'Админ' : 'Гишүүн'}" болгох уу?`}
+        message={pending && `${pending.name}-ийн эрхийг "${{ admin: 'Админ', trainer: 'Дасгалжуулагч', member: 'Гишүүн' }[pending.role]}" болгох уу?`}
         confirmText="Өөрчлөх"
         loading={saving}
         onConfirm={changeRole}
